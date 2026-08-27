@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Concierge — TohfaBox</title>
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 900: '#881337' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-2xl bg-brand-600 flex items-center justify-center text-white text-xl shadow-glow">
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <span class="font-display font-extrabold text-2xl text-slate-900 tracking-tight">Tohfa<span class="text-brand-600">Box</span></span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-8 font-medium text-slate-700 text-sm">
+        <a href="index.html" class="hover:text-brand-600 transition-colors">Home</a>
+        <a href="categories.html" class="hover:text-brand-600 transition-colors">Categories</a>
+        <a href="about.html" class="hover:text-brand-600 transition-colors">About Us</a>
+        <a href="tracking.html" class="hover:text-brand-600 transition-colors">Track Order</a>
+        <a href="contact.html" class="text-brand-600 font-bold">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="wishlist.html" class="w-10 h-10 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-700 relative">
+          <i class="fa-regular fa-heart"></i>
+          <span class="wishlist-count-badge absolute top-1 right-1 bg-brand-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </a>
+        <button onclick="toggleCartDrawer()" class="bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-full flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count-badge bg-brand-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contact Form & Support Details -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 flex-grow w-full">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600 bg-rose-100 px-3 py-1 rounded-full">Gifting Concierge</span>
+      <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">How Can We Help You?</h1>
+      <p class="text-slate-500 text-xs sm:text-sm mt-1">Have custom corporate hamper queries, delivery updates, or bulk order requests? Reach out anytime.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      
+      <!-- Contact Information Cards -->
+      <div class="lg:col-span-5 space-y-4">
+        
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-rose-50 text-brand-600 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-brands fa-whatsapp"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Instant WhatsApp Concierge</h4>
+            <p class="text-xs text-slate-500 mt-1">Real-time support for ongoing orders and customization.</p>
+            <a href="https://wa.me/919876543210" target="_blank" class="inline-block mt-2 text-xs font-bold text-brand-600 hover:underline">+91 98765 43210</a>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-regular fa-envelope"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Corporate & Bulk Desk</h4>
+            <p class="text-xs text-slate-500 mt-1">Custom branding, event gift sets, and custom volume pricing.</p>
+            <p class="text-xs font-bold text-slate-800 mt-2">corporate@tohfabox.in</p>
+          </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl flex-shrink-0">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 text-sm">Studio Operating Hours</h4>
+            <p class="text-xs text-slate-500 mt-1">Monday – Saturday: 9:00 AM – 8:00 PM IST</p>
+            <p class="text-xs text-emerald-600 font-semibold mt-1">Same-Day Dispatch before 2:00 PM</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Contact Form -->
+      <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200/80 shadow-box">
+        <h3 class="font-display font-bold text-xl text-slate-900 mb-6">Send Us A Direct Message</h3>
+        
+        <form onsubmit="handleContactSubmit(event)" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Your Name</label>
+              <input type="text" id="contactName" required placeholder="Pooja Sharma" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white transition-all" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Email Address</label>
+              <input type="email" id="contactEmail" required placeholder="pooja@example.com" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white transition-all" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Enquiry Type</label>
+              <select id="contactType" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white transition-all">
+                <option>Order Status & Dispatch</option>
+                <option>Custom Gift Builder Inquiry</option>
+                <option>Bulk Corporate Gifting</option>
+                <option>Feedback / Partnership</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Order ID (Optional)</label>
+              <input type="text" id="contactOrderId" placeholder="e.g. TB-98214" class="w-full bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white transition-all uppercase" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-1.5">Your Message</label>
+            <textarea id="contactMessage" rows="4" required placeholder="Tell us how we can help make your gift special..." class="w-full bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-900 focus:outline-none focus:border-brand-500 focus:bg-white transition-all"></textarea>
+          </div>
+
+          <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-full shadow-glow transition-all text-xs uppercase tracking-wider mt-2">
+            Send Message
+          </button>
+        </form>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Cart Drawer -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity"></div>
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg">Your Gift Bag</h3>
+      <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-slate-800 text-xl">&times;</button>
+    </div>
+    <div id="cartDrawerList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t bg-slate-50">
+      <div class="flex justify-between font-bold text-base mb-4">
+        <span>Subtotal</span>
+        <span id="cartDrawerSubtotal">₹0</span>
+      </div>
+      <button onclick="alert('Proceeding to Checkout!')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-full shadow-glow">Checkout</button>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    © 2026 TohfaBox India. Curated with love & timeless emotion.
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (drawer.classList.contains('translate-x-full')) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value;
+      AppUI.showToast(`Thank you ${name}! Our concierge team will reply within 2 hours.`);
+      e.target.reset();
+    }
+  </script>
+</body>
+</html>

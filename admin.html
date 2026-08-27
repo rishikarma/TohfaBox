@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TohfaBox Dark-Store Admin Console</title>
+  
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+  <style>
+    * { font-family: 'Plus Jakarta Sans', sans-serif !important; }
+    body {
+      background-color: #06090e;
+      background-image: radial-gradient(at 0% 0%, rgba(225, 29, 72, 0.15) 0px, transparent 50%),
+                        radial-gradient(at 100% 0%, rgba(245, 158, 11, 0.12) 0px, transparent 50%);
+      color: #f8fafc;
+    }
+    .admin-card {
+      background: rgba(13, 18, 30, 0.9);
+      border: 1px solid rgba(245, 158, 11, 0.15);
+      backdrop-filter: blur(12px);
+    }
+  </style>
+</head>
+<body class="p-4 sm:p-6 min-h-screen">
+
+  <!-- Admin Header -->
+  <header class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-6 border-b border-slate-800">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-rose-600 via-pink-600 to-amber-500 flex items-center justify-center text-white text-xl shadow-lg">
+        <i class="fa-solid fa-gift"></i>
+      </div>
+      <div>
+        <h1 class="text-xl font-black text-white flex items-center gap-2">
+          Tohfa<span class="text-amber-400">Box</span> Dark Store Console
+        </h1>
+        <p class="text-xs text-emerald-400 font-bold flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span> Live Hub #01 Dispatcher
+        </p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3">
+      <a href="index.html" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-black px-4 py-2.5 rounded-xl border border-slate-700 flex items-center gap-2">
+        <span>Storefront Khulein</span> <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+      </a>
+      <button onclick="fetchLiveOrders()" class="bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 text-xs font-black px-4 py-2.5 rounded-xl shadow-lg active:scale-95">
+        <i class="fa-solid fa-rotate mr-1"></i> Refresh
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto py-6 space-y-6">
+
+    <!-- KPI Metric Cards -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+      <div class="admin-card rounded-2xl p-4">
+        <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">Total Orders</span>
+        <p id="kpiTotalOrders" class="text-2xl font-black text-white mt-1">0</p>
+      </div>
+      <div class="admin-card rounded-2xl p-4">
+        <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">Total Sales (Revenue)</span>
+        <p id="kpiTotalRevenue" class="text-2xl font-black text-amber-400 mt-1">₹0</p>
+      </div>
+      <div class="admin-card rounded-2xl p-4">
+        <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">Active Deliveries</span>
+        <p id="kpiActiveDispatches" class="text-2xl font-black text-rose-400 mt-1">0</p>
+      </div>
+      <div class="admin-card rounded-2xl p-4">
+        <span class="text-[10px] font-black uppercase text-slate-400 tracking-wider">Active Fleet</span>
+        <p class="text-2xl font-black text-emerald-400 mt-1">6 Riders 🛵</p>
+      </div>
+    </div>
+
+    <!-- Live Orders Stream Table -->
+    <div class="admin-card rounded-3xl overflow-hidden border border-slate-800">
+      <div class="p-4 border-b border-slate-800 flex items-center justify-between">
+        <h3 class="font-extrabold text-sm text-white flex items-center gap-2">
+          <i class="fa-solid fa-list-check text-amber-400"></i> Live Dispatch Orders
+        </h3>
+        <span class="text-xs text-slate-400 font-medium">Real-time Orders Feed</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs text-slate-300">
+          <thead class="bg-[#090e17] text-slate-400 font-black uppercase text-[10px] tracking-wider border-b border-slate-800">
+            <tr>
+              <th class="p-3.5">Order ID & Time</th>
+              <th class="p-3.5">Customer & Delivery Address</th>
+              <th class="p-3.5">Items Ordered</th>
+              <th class="p-3.5">Bill Total & OTP</th>
+              <th class="p-3.5">Delivery Rider</th>
+              <th class="p-3.5">Status Update</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody" class="divide-y divide-slate-800/60 bg-[#0a0f19]">
+            <!-- Rendered Dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    let currentOrders = [];
+
+    async function fetchLiveOrders() {
+      // 1. Try fetching from Backend API
+      try {
+        const res = await fetch('/api/admin/orders');
+        const data = await res.json();
+        if (data.success && data.orders.length > 0) {
+          currentOrders = data.orders;
+          renderAdminTable();
+          return;
+        }
+      } catch (err) {
+        console.log('Backend sync offline, checking Local Storage...');
+      }
+
+      // 2. Fallback to LocalStorage History (Guaranteed display)
+      const localHistory = JSON.parse(localStorage.getItem('tb_order_history')) || [];
+      if (localHistory.length > 0) {
+        currentOrders = localHistory.map(o => ({
+          orderId: o.orderId,
+          timestamp: o.date || 'Just now',
+          customer: o.customer || { name: 'Direct Customer', phone: '9876543210', address: 'Bandra West, Mumbai' },
+          items: o.items || [],
+          pricing: { grandTotal: o.total || 0 },
+          delivery: {
+            otp: o.otp || '4829',
+            status: o.status || 'Out for Delivery',
+            rider: { name: 'Raju Kumar', vehicle: 'EV Scooter (MH-02-EK-4821)' }
+          }
+        }));
+      }
+
+      renderAdminTable();
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById('ordersTableBody');
+      if (!currentOrders || currentOrders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500 font-bold">Abhi tak koi order place nahi hua. Store se order karke check karein!</td></tr>`;
+        return;
+      }
+
+      // Update KPI
+      document.getElementById('kpiTotalOrders').textContent = currentOrders.length;
+      const totalRev = currentOrders.reduce((sum, o) => sum + (o.pricing?.grandTotal || 0), 0);
+      document.getElementById('kpiTotalRevenue').textContent = `₹${totalRev.toLocaleString('en-IN')}`;
+      const activeCount = currentOrders.filter(o => o.delivery.status !== 'Delivered').length;
+      document.getElementById('kpiActiveDispatches').textContent = activeCount;
+
+      tbody.innerHTML = currentOrders.map(o => `
+        <tr class="hover:bg-slate-900/60 transition-colors">
+          <td class="p-3.5 font-black text-amber-400">
+            ${o.orderId}
+            <span class="block text-[10px] text-slate-500 font-medium">${o.timestamp || 'Just now'}</span>
+          </td>
+          <td class="p-3.5">
+            <strong class="text-white block font-bold">${o.customer?.name || 'Customer'}</strong>
+            <span class="text-slate-400 text-[11px] block truncate max-w-[200px]">${o.customer?.address || 'Mumbai'}</span>
+            <span class="text-slate-500 text-[10px]">${o.customer?.phone || ''}</span>
+          </td>
+          <td class="p-3.5">
+            <span class="font-bold text-slate-200">${o.items.map(i => `${i.title} (x${i.qty || 1})`).join(', ')}</span>
+          </td>
+          <td class="p-3.5">
+            <strong class="text-white text-sm font-black">₹${o.pricing?.grandTotal || 0}</strong>
+            <span class="block text-[10px] font-black text-amber-400">OTP: ${o.delivery?.otp || '4829'}</span>
+          </td>
+          <td class="p-3.5 font-bold text-emerald-400">
+            ${o.delivery?.rider?.name || 'Raju Kumar'}
+            <span class="block text-[10px] text-slate-500 font-medium">${o.delivery?.rider?.vehicle || 'EV Scooter'}</span>
+          </td>
+          <td class="p-3.5">
+            <select onchange="updateOrderStatus('${o.orderId}', this.value)" class="bg-slate-900 text-xs font-bold text-slate-200 border border-slate-700 rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-amber-400 cursor-pointer">
+              <option value="Order Placed" ${o.delivery?.status === 'Order Placed' ? 'selected' : ''}>⏳ Order Placed</option>
+              <option value="Packing Box" ${o.delivery?.status === 'Packing Box' ? 'selected' : ''}>🎁 Packing Box</option>
+              <option value="Out for Delivery" ${o.delivery?.status === 'Out for Delivery' ? 'selected' : ''}>🛵 Out for Delivery</option>
+              <option value="Delivered" ${o.delivery?.status === 'Delivered' ? 'selected' : ''}>✅ Delivered</option>
+            </select>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    async function updateOrderStatus(orderId, newStatus) {
+      // 1. Update in memory
+      const target = currentOrders.find(o => o.orderId === orderId);
+      if (target) target.delivery.status = newStatus;
+
+      // 2. Update in LocalStorage
+      const localHistory = JSON.parse(localStorage.getItem('tb_order_history')) || [];
+      const foundIdx = localHistory.findIndex(o => o.orderId === orderId);
+      if (foundIdx !== -1) {
+        localHistory[foundIdx].status = newStatus;
+        localStorage.setItem('tb_order_history', JSON.stringify(localHistory));
+      }
+
+      // 3. Update in Backend
+      try {
+        await fetch('/api/admin/order-status', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ orderId, status: newStatus })
+        });
+      } catch (e) {}
+
+      renderAdminTable();
+    }
+
+    // Live Socket listener
+    try {
+      const socket = io();
+      socket.on('new-order-received', (newOrder) => {
+        currentOrders.unshift(newOrder);
+        renderAdminTable();
+      });
+    } catch (e) {}
+
+    document.addEventListener('DOMContentLoaded', fetchLiveOrders);
+  </script>
+</body>
+</html>

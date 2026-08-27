@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Dashboard — TohfaBox</title>
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 900: '#881337' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-10 h-10 rounded-2xl bg-brand-600 flex items-center justify-center text-white text-xl shadow-glow">
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <span class="font-display font-extrabold text-2xl text-slate-900">Tohfa<span class="text-brand-600">Box</span></span>
+      </a>
+
+      <div class="flex items-center gap-4">
+        <a href="categories.html" class="hidden sm:inline-block text-xs font-semibold text-slate-600 hover:text-brand-600">Catalog</a>
+        <a href="tracking.html" class="text-xs font-semibold text-slate-600 hover:text-brand-600">Track Order</a>
+        <button onclick="toggleCartDrawer()" class="bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-full flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count-badge bg-brand-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- User Account Layout -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      
+      <!-- Profile Side Card -->
+      <div class="lg:col-span-4 bg-white rounded-3xl p-6 border border-slate-200/80 shadow-box space-y-6">
+        <div class="flex items-center gap-4 pb-6 border-b border-slate-100">
+          <div id="userAvatar" class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-brand-600 to-rose-400 text-white font-display font-extrabold text-2xl flex items-center justify-center shadow-glow">
+            U
+          </div>
+          <div>
+            <h2 id="userName" class="font-display font-bold text-lg text-slate-900 capitalize">Guest User</h2>
+            <p id="userEmail" class="text-xs text-slate-400">user@example.com</p>
+            <span class="inline-block mt-1 bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">Tohfa VIP Member</span>
+          </div>
+        </div>
+
+        <div class="space-y-1">
+          <a href="acount.html" class="flex items-center justify-between p-3 rounded-2xl bg-rose-50 text-brand-600 font-bold text-xs">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-box-open"></i> Order History</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </a>
+          <a href="wishlist.html" class="flex items-center justify-between p-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs">
+            <span class="flex items-center gap-2.5"><i class="fa-regular fa-heart"></i> Saved Wishlist</span>
+            <span class="wishlist-count-badge bg-slate-200 text-slate-700 px-2 py-0.5 rounded-full text-[10px] font-bold">0</span>
+          </a>
+          <a href="tracking.html" class="flex items-center justify-between p-3 rounded-2xl text-slate-600 hover:bg-slate-50 font-semibold text-xs">
+            <span class="flex items-center gap-2.5"><i class="fa-solid fa-truck-ramp-box"></i> Live Package Tracker</span>
+            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+          </a>
+        </div>
+
+        <button onclick="logout()" class="w-full text-rose-600 hover:bg-rose-50 border border-rose-100 font-bold py-3 rounded-2xl text-xs flex items-center justify-center gap-2 transition-colors">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+        </button>
+      </div>
+
+      <!-- Main Dashboard Panel -->
+      <div class="lg:col-span-8 space-y-6">
+        
+        <!-- Summary Cards -->
+        <div class="grid grid-cols-3 gap-4">
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-xs text-slate-400 font-semibold">Total Orders</p>
+            <h3 class="font-display font-extrabold text-2xl text-slate-900 mt-1">1</h3>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-xs text-slate-400 font-semibold">Saved Gifts</p>
+            <h3 class="wishlist-count-badge font-display font-extrabold text-2xl text-slate-900 mt-1">0</h3>
+          </div>
+          <div class="bg-white p-5 rounded-3xl border border-slate-200/80 shadow-sm text-center">
+            <p class="text-xs text-slate-400 font-semibold">Reward Coins</p>
+            <h3 class="font-display font-extrabold text-2xl text-amber-500 mt-1">240</h3>
+          </div>
+        </div>
+
+        <!-- Recent Orders Listing -->
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/80 shadow-box">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-display font-bold text-xl text-slate-900">Recent Gift Shipments</h3>
+            <a href="categories.html" class="text-xs text-brand-600 font-bold hover:underline">+ Send New Gift</a>
+          </div>
+
+          <div class="space-y-4">
+            <!-- Simulated Active Order -->
+            <div class="border border-slate-200 rounded-2xl p-5 hover:border-brand-200 transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <span class="text-xs text-slate-400">Order ID:</span>
+                  <span class="text-xs font-bold text-slate-900 ml-1">TB-98214</span>
+                </div>
+                <span class="bg-emerald-50 text-emerald-600 text-[11px] font-bold px-3 py-1 rounded-full flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> In Transit
+                </span>
+              </div>
+
+              <div class="flex items-center gap-4 py-4">
+                <img src="https://images.unsplash.com/photo-1513201099705-a9746e1e201f?auto=format&fit=crop&w=200&q=80" alt="Rose Romance Box" class="w-16 h-16 rounded-xl object-cover" />
+                <div class="flex-1">
+                  <h4 class="font-bold text-sm text-slate-800">The Rose Romance Box (Custom Wax Seal Edition)</h4>
+                  <p class="text-xs text-slate-500 mt-0.5">Recipient: Sister (Bangalore, KA)</p>
+                  <p class="text-xs font-bold text-brand-600 mt-1">₹2,199</p>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-center pt-3 border-t border-slate-100">
+                <span class="text-[11px] text-slate-500">Expected: <strong>Aug 29, 2026</strong></span>
+                <a href="tracking.html?orderId=TB-98214" class="bg-slate-900 hover:bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-full transition-colors">
+                  Live Tracking
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Cart Drawer -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity"></div>
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg">Your Gift Bag</h3>
+      <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-slate-800 text-xl">&times;</button>
+    </div>
+    <div id="cartDrawerList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t bg-slate-50">
+      <div class="flex justify-between font-bold text-base mb-4">
+        <span>Subtotal</span>
+        <span id="cartDrawerSubtotal">₹0</span>
+      </div>
+      <button onclick="alert('Proceeding to Checkout!')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-full shadow-glow">Checkout</button>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+  <script>
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (drawer.classList.contains('translate-x-full')) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function loadUser() {
+      const user = JSON.parse(localStorage.getItem('tb_user'));
+      if (!user) {
+        window.location.href = 'auth.html';
+        return;
+      }
+      document.getElementById('userName').textContent = user.name;
+      document.getElementById('userEmail').textContent = user.email;
+      document.getElementById('userAvatar').textContent = user.name.charAt(0).toUpperCase();
+    }
+
+    function logout() {
+      localStorage.removeItem('tb_user');
+      AppUI.showToast('Logged out successfully');
+      setTimeout(() => { window.location.href = 'auth.html'; }, 800);
+    }
+
+    document.addEventListener('DOMContentLoaded', loadUser);
+  </script>
+</body>
+</html>

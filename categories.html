@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Curated Gift Catalog (100+ Boxes) — TohfaBox</title>
+  
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: { 50: '#fff1f2', 100: '#ffe4e6', 200: '#fecdd3', 500: '#f43f5e', 600: '#e11d48', 700: '#be123c', 900: '#881337' }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-brand-500 selection:text-white">
+
+  <!-- Header Navigation -->
+  <header class="sticky top-0 z-40 glass-nav">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2 flex-shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-brand-600 flex items-center justify-center text-white text-xl shadow-glow">
+          <i class="fa-solid fa-gift"></i>
+        </div>
+        <span class="font-display font-extrabold text-2xl text-slate-900 tracking-tight">Tohfa<span class="text-brand-600">Box</span></span>
+      </a>
+
+      <!-- Quick Search in Navbar -->
+      <div class="relative flex-1 max-w-md hidden sm:block">
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+        <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Search from 100+ hampers (e.g. Velvet, Spa, Chai, Desk)..." class="w-full bg-slate-100/80 focus:bg-white border border-slate-200 rounded-full pl-10 pr-4 py-2 text-xs focus:outline-none focus:border-brand-500 transition-all" />
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="wishlist.html" class="w-10 h-10 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-700 relative">
+          <i class="fa-regular fa-heart"></i>
+          <span class="wishlist-count-badge absolute top-1 right-1 bg-brand-500 text-white text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center">0</span>
+        </a>
+        <a href="acount.html" class="w-10 h-10 rounded-full hover:bg-rose-50 flex items-center justify-center text-slate-700">
+          <i class="fa-regular fa-user"></i>
+        </a>
+        <button onclick="toggleCartDrawer()" class="bg-slate-900 hover:bg-brand-600 text-white px-4 py-2.5 rounded-full flex items-center gap-2 transition-all">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="cart-count-badge bg-brand-500 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Catalog Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex-grow w-full">
+    
+    <!-- Title & Controls Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 border-b border-slate-200">
+      <div>
+        <span class="text-xs font-bold text-brand-600 uppercase tracking-wider bg-rose-100 px-3 py-1 rounded-full">Explore 100+ Hampers</span>
+        <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Signature Gift Collections</h1>
+      </div>
+
+      <!-- Sorting Filter -->
+      <div class="flex items-center gap-3">
+        <label class="text-xs font-bold text-slate-500">Sort By:</label>
+        <select id="sortFilter" onchange="applyFilters()" class="bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:border-brand-500">
+          <option value="featured">Featured Curations</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Category Tabs -->
+    <div class="flex items-center gap-2 overflow-x-auto py-6" id="categoryTabs">
+      <button onclick="changeCategory('all', this)" class="cat-pill active flex-shrink-0 bg-brand-600 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all">All Boxes (<span id="count-all">105</span>)</button>
+      <button onclick="changeCategory('luxury', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Luxury Romance</button>
+      <button onclick="changeCategory('birthday', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Birthdays</button>
+      <button onclick="changeCategory('wellness', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Wellness & Spa</button>
+      <button onclick="changeCategory('corporate', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Corporate Gifts</button>
+      <button onclick="changeCategory('couples', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Anniversary & Couples</button>
+      <button onclick="changeCategory('festivals', this)" class="cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all">Festive Special</button>
+    </div>
+
+    <!-- Product Grid Output -->
+    <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 min-h-[450px]">
+      <!-- Dynamically Rendered -->
+    </div>
+
+    <!-- Pagination Controls -->
+    <div class="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-200">
+      <span class="text-xs text-slate-500" id="paginationInfo">Showing 1-12 of 105 hampers</span>
+      
+      <div class="flex items-center gap-1.5" id="paginationNumbers">
+        <!-- Dynamic pagination buttons -->
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Cart Drawer -->
+  <div id="cartBackdrop" onclick="toggleCartDrawer()" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity"></div>
+  <div id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b flex items-center justify-between">
+      <h3 class="font-display font-bold text-lg">Your Gift Bag</h3>
+      <button onclick="toggleCartDrawer()" class="text-slate-400 hover:text-slate-800 text-xl">&times;</button>
+    </div>
+    <div id="cartDrawerList" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t bg-slate-50">
+      <div class="flex justify-between font-bold text-base mb-4">
+        <span>Subtotal</span>
+        <span id="cartDrawerSubtotal">₹0</span>
+      </div>
+      <button onclick="alert('Proceeding to Checkout!')" class="w-full bg-brand-600 hover:bg-brand-700 text-white font-bold py-3.5 rounded-full shadow-glow">Checkout</button>
+    </div>
+  </div>
+
+  <footer class="py-6 text-center text-xs text-slate-400 border-t border-slate-200 bg-white">
+    © 2026 TohfaBox India. Curated with love & timeless emotion.
+  </footer>
+
+  <script src="api.js"></script>
+  <script src="script.js"></script>
+  <script>
+    let activeCategory = 'all';
+    let searchQuery = '';
+    let currentPage = 1;
+    const itemsPerPage = 12;
+
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      if (drawer.classList.contains('translate-x-full')) {
+        backdrop.classList.remove('hidden');
+        setTimeout(() => backdrop.classList.remove('opacity-0'), 10);
+        drawer.classList.remove('translate-x-full');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('opacity-0');
+        setTimeout(() => backdrop.classList.add('hidden'), 300);
+      }
+    }
+
+    function changeCategory(cat, btn) {
+      activeCategory = cat;
+      currentPage = 1;
+      document.querySelectorAll('.cat-pill').forEach(b => {
+        b.className = 'cat-pill flex-shrink-0 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold px-5 py-2.5 rounded-full border border-slate-200 transition-all';
+      });
+      btn.className = 'cat-pill flex-shrink-0 active bg-brand-600 text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all';
+      applyFilters();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+      currentPage = 1;
+      applyFilters();
+    }
+
+    async function applyFilters() {
+      const sortValue = document.getElementById('sortFilter').value;
+      let allItems = await TohfaAPI.getProducts(activeCategory);
+
+      // Search filter
+      if (searchQuery) {
+        allItems = allItems.filter(item => 
+          item.title.toLowerCase().includes(searchQuery) || 
+          item.description.toLowerCase().includes(searchQuery) ||
+          item.category.toLowerCase().includes(searchQuery)
+        );
+      }
+
+      // Sorting
+      if (sortValue === 'price-asc') {
+        allItems.sort((a, b) => a.price - b.price);
+      } else if (sortValue === 'price-desc') {
+        allItems.sort((a, b) => b.price - a.price);
+      } else if (sortValue === 'rating') {
+        allItems.sort((a, b) => b.rating - a.rating);
+      }
+
+      renderCatalog(allItems);
+    }
+
+    function renderCatalog(items) {
+      const grid = document.getElementById('catalogGrid');
+      const info = document.getElementById('paginationInfo');
+      const paginationContainer = document.getElementById('paginationNumbers');
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-20">
+            <i class="fa-solid fa-box-open text-4xl text-slate-300 mb-2"></i>
+            <p class="font-bold text-slate-700">No hampers match your search</p>
+            <p class="text-xs text-slate-400 mt-1">Try clearing filters or search for another keyword.</p>
+          </div>`;
+        info.textContent = `Showing 0 results`;
+        paginationContainer.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.ceil(items.length / itemsPerPage);
+      const start = (currentPage - 1) * itemsPerPage;
+      const paginatedItems = items.slice(start, start + itemsPerPage);
+
+      info.textContent = `Showing ${start + 1}-${Math.min(start + itemsPerPage, items.length)} of ${items.length} hampers`;
+
+      grid.innerHTML = paginatedItems.map(p => `
+        <div class="bg-white rounded-3xl overflow-hidden border border-slate-200/80 shadow-sm hover-lift flex flex-col">
+          <div class="relative aspect-square">
+            <a href="details.html?id=${p.id}">
+              <img src="${p.image}" alt="${p.title}" class="w-full h-full object-cover" />
+            </a>
+            <span class="absolute top-3 left-3 bg-white/95 text-brand-600 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">${p.badge || p.category}</span>
+            <button onclick="AppState.toggleWishlist({id: '${p.id}', title: '${p.title}', price: ${p.price}, image: '${p.image}'})" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-slate-700 hover:text-brand-600 shadow-sm transition-colors">
+              <i class="fa-regular fa-heart text-xs"></i>
+            </button>
+          </div>
+          <div class="p-5 flex flex-col flex-grow">
+            <div class="flex items-center gap-1 text-amber-400 text-[11px] mb-1.5">
+              <i class="fa-solid fa-star"></i>
+              <span class="font-bold text-slate-800">${p.rating}</span>
+              <span class="text-slate-400">(${p.reviewsCount})</span>
+            </div>
+            <a href="details.html?id=${p.id}" class="font-display font-bold text-slate-800 hover:text-brand-600 transition-colors line-clamp-1">${p.title}</a>
+            <p class="text-xs text-slate-500 mt-1 line-clamp-2">${p.description}</p>
+            <div class="mt-auto pt-4 flex items-center justify-between border-t border-slate-100">
+              <div>
+                <span class="text-xs text-slate-400 line-through">₹${p.originalPrice.toLocaleString('en-IN')}</span>
+                <p class="font-bold text-slate-900 text-base">₹${p.price.toLocaleString('en-IN')}</p>
+              </div>
+              <button onclick="AppState.addToCart({id: '${p.id}', title: '${p.title}', price: ${p.price}, image: '${p.image}'})" class="bg-slate-900 hover:bg-brand-600 text-white w-9 h-9 rounded-full flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-plus text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Build Pagination Buttons
+      paginationContainer.innerHTML = '';
+      for (let i = 1; i <= totalPages; i++) {
+        const btn = document.createElement('button');
+        btn.textContent = i;
+        btn.className = (i === currentPage)
+          ? 'w-8 h-8 rounded-full bg-brand-600 text-white text-xs font-bold'
+          : 'w-8 h-8 rounded-full bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 text-xs font-semibold';
+        btn.onclick = () => {
+          currentPage = i;
+          window.scrollTo({ top: 200, behavior: 'smooth' });
+          applyFilters();
+        };
+        paginationContainer.appendChild(btn);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => applyFilters());
+  </script>
+</body>
+</html>
